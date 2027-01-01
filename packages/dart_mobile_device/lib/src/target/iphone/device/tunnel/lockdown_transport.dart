@@ -3,9 +3,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import 'package:dart_mobile_device/shared/device/models/device_endpoint.dart';
-import 'package:dart_mobile_device/shared/network/device_sockets.dart';
 import 'package:dart_mobile_device/src/target/iphone/device/tunnel/userspace_tunnel_transport.dart';
-import 'package:dart_mobile_device/target/iphone/device/pymd/pymd.dart';
 import 'package:meta/meta.dart';
 
 /// Transport for iOS 15/16 devices: everything runs over the lockdown/usbmux
