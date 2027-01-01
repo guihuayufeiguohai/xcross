@@ -150,7 +150,12 @@ class ReleaseGraphTest(unittest.TestCase):
         self.assertNotIn('signed-xcross-windows', jobs['packages'])
         self.assertNotIn('always()', jobs['packages'])
         self.assertIn('uses: ./.github/workflows/publish.yml', jobs['packages'])
-        self.assertIn('needs: [verify-release, sign-windows]\n', jobs['release'])
+        release_needs = re.search(r'needs: \[(.*?)\]', jobs['release'])[1].split(', ')
+        for required in ('preflight', 'build', 'build-windows', 'verify-release', 'sign-windows'):
+            self.assertIn(required, release_needs)
+        # Forks cannot run Full CI (no Darwin SDK cache / upstream secrets);
+        # their release job gates on preflight plus the build jobs instead.
+        self.assertIn("github.repository != 'arxdeus/xcross'", jobs['release'])
         self.assertNotIn('SIGNPATH_API_TOKEN', jobs['release'])
         self.assertNotIn('always()', jobs['release'])
         self.assertIn('Move the major tag', jobs['release'])
