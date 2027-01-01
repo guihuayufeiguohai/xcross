@@ -408,4 +408,4 @@ code | Environment variables | Knobs for one run. | environment-variables.md
 archive | Caching | Clean and prune safely. | caching.md
 ```
 
-Still stuck? [Open an issue](https://github.com/arxdeus/xcross/issues) with the `-v` log, host OS and iOS version.
+Still stuck? [Open an issue](https://github.com/guihuayufeiguohai/xcross/issues) with the `-v` log, host OS and iOS version.

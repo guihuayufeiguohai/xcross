@@ -27,4 +27,4 @@ create-release:
     tag_name: $CI_COMMIT_TAG
     description: >-
       xcross $CI_COMMIT_TAG. Changelog:
-      https://github.com/arxdeus/xcross/releases/tag/v$CI_COMMIT_TAG
+      https://github.com/guihuayufeiguohai/xcross/releases/tag/v$CI_COMMIT_TAG

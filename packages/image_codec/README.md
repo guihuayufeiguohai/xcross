@@ -1,6 +1,6 @@
 # image_codec
 
-Pure-Dart image decoding used by [xcross](https://github.com/arxdeus/xcross)
+Pure-Dart image decoding used by [xcross](https://github.com/guihuayufeiguohai/xcross)
 for its native asset catalog compiler: SVG and PDF rasterization, HEIC, HEIF
 and AVIF decoding, and ICC color conversion to sRGB. No native code, so it runs
 on any host.
@@ -96,4 +96,4 @@ Dependencies: `archive`, `image`, `meta`, `xml`.
 
 ## Related
 
-Part of the [xcross](https://github.com/arxdeus/xcross) monorepo.
+Part of the [xcross](https://github.com/guihuayufeiguohai/xcross) monorepo.

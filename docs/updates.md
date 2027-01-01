@@ -70,7 +70,7 @@ Branch and commit installs report the normalized ref, for example `xcross main (
 <details>
 <summary>How a source ref is built</summary>
 
-xcross clones the official `arxdeus/xcross` repository into temporary storage, fetches the exact commit, runs `dart pub get` and the shared `tool/build_xcross.dart` wrapper, then installs the bundle through the same swap and rollback path as a release. The temporary checkout is deleted whether the install succeeds or fails. Source refs need both `git` and `dart` on `PATH`.
+xcross clones the official `guihuayufeiguohai/xcross` repository into temporary storage, fetches the exact commit, runs `dart pub get` and the shared `tool/build_xcross.dart` wrapper, then installs the bundle through the same swap and rollback path as a release. The temporary checkout is deleted whether the install succeeds or fails. Source refs need both `git` and `dart` on `PATH`.
 
 </details>
 
@@ -100,8 +100,8 @@ Every release archive is built by `release.yml` and carries a SLSA build provena
 
 ```sh tab="Provenance"
 gh attestation verify xcross-linux-x64.tar.gz \
-  --repo arxdeus/xcross \
-  --signer-workflow arxdeus/xcross/.github/workflows/release.yml \
+  --repo guihuayufeiguohai/xcross \
+  --signer-workflow guihuayufeiguohai/xcross/.github/workflows/release.yml \
   --source-digest <commit-sha-from-the-release-notes>
 ```
 

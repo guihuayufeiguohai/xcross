@@ -3,7 +3,7 @@
 iOS device transport for Dart: `pymobiledevice3` wrappers, RSD / userspace
 tunnels, port forwarding, and a minimal GDB-remote client.
 
-Used by [xcross](https://github.com/arxdeus/xcross) for iOS 17+ launch, install,
+Used by [xcross](https://github.com/guihuayufeiguohai/xcross) for iOS 17+ launch, install,
 and hot-reload over a device tunnel. Requires Python 3 and
 [`pymobiledevice3`](https://github.com/doronz88/pymobiledevice3) on the host.
 
@@ -128,5 +128,5 @@ supplied by the caller.
 
 ## Related
 
-Part of the [xcross](https://github.com/arxdeus/xcross) monorepo. Depends on
-[`cli_kit`](https://github.com/arxdeus/xcross/tree/main/packages/cli_kit).
+Part of the [xcross](https://github.com/guihuayufeiguohai/xcross) monorepo. Depends on
+[`cli_kit`](https://github.com/guihuayufeiguohai/xcross/tree/main/packages/cli_kit).

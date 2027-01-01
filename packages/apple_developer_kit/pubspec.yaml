@@ -3,8 +3,8 @@ description: >-
   Apple Developer tooling for Dart: GrandSlam/Anisette login, App Store Connect
   provisioning, and in-process codesigning.
 version: 1.0.0
-repository: https://github.com/arxdeus/xcross
-homepage: https://github.com/arxdeus/xcross/packages/apple_developer_kit
+repository: https://github.com/guihuayufeiguohai/xcross
+homepage: https://github.com/guihuayufeiguohai/xcross/packages/apple_developer_kit
 topics:
   - apple
   - anisette

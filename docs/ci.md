@@ -6,7 +6,7 @@ description: Build and sign iOS apps on Linux and Windows CI runners with the of
 xcross ships three official CI integrations. Each one installs a verified xcross release and the toolchain, extracts the Darwin SDK once and caches it, signs in, and runs `xcross flutter build`, `xcross compose build`, or `xcross swift build`. The output is a `.ipa` or `.app`, unsigned, development-signed or distribution-signed. An App Store IPA can also be uploaded to TestFlight.
 
 ```cards
-code | GitHub Action | `uses: arxdeus/xcross@v2`, Linux and Windows runners. | #github-actions
+code | GitHub Action | `uses: guihuayufeiguohai/xcross@v2`, Linux and Windows runners. | #github-actions
 layers | GitLab component | `include: component:` or `include: remote:`, Linux runners. | #gitlab-ci
 zap | fastlane plugin | `fastlane-plugin-xcross`: `xcross_setup`, `xcross_auth`, `xcross_flutter_build`, `xcross_compose_build`, `xcross_swift_build`. | #fastlane
 ```
@@ -45,7 +45,7 @@ Each run on a fresh runner starts without xcross's certificate cache. Without it
 ```steps
 Sign in locally | xcross auth --issuer-id <uuid> --key-id <id> --private-key AuthKey_<id>.p8 | Use the same API key as CI, so the account directory matches.
 Sign one build | xcross flutter build --sign -u <UDID> | This issues the certificate once.
-Export it | curl -fsSL https://raw.githubusercontent.com/arxdeus/xcross/main/ci/xcross-ci.sh \| bash -s export-signing-state > signing-state.b64 | Base64 of `signing/<account>/identity`.
+Export it | curl -fsSL https://raw.githubusercontent.com/guihuayufeiguohai/xcross/main/ci/xcross-ci.sh \| bash -s export-signing-state > signing-state.b64 | Base64 of `signing/<account>/identity`.
 Store it | | Save the file's contents as a secret named `XCROSS_SIGNING_STATE`, then delete the file.
 ```
 
@@ -61,7 +61,7 @@ An Apple ID login needs a password and a 2FA code, so CI cannot sign in itself. 
 ```sh
 XCROSS_SESSION_BINDING=key-only xcross auth --apple-id you@example.com
 xcross flutter build --sign -u <UDID>
-curl -fsSL https://raw.githubusercontent.com/arxdeus/xcross/main/ci/xcross-ci.sh | bash -s export-signing-state
+curl -fsSL https://raw.githubusercontent.com/guihuayufeiguohai/xcross/main/ci/xcross-ci.sh | bash -s export-signing-state
 ```
 
 Restoring a session sets `XCROSS_SESSION_BINDING=key-only` for the job. A free account's profiles expire after 7 days and the session expires too, so prefer an API key on a paid team. See [Authentication](authentication.md).
@@ -80,7 +80,7 @@ jobs:
         with:
           channel: stable
       - id: xcross
-        uses: arxdeus/xcross@v2
+        uses: guihuayufeiguohai/xcross@v2
         with:
           mode: release
           build-number: ${{ github.run_number }}
@@ -99,7 +99,7 @@ jobs:
 
 Runs on `ubuntu-*` (x64 and arm64) and `windows-*` (x64 and ARM64) runners. Install Flutter before the action for Flutter, or JDK 21 for Compose (`actions/setup-java`). SwiftPM and native Xcode projects need only Swift and LLVM, which `toolchain: auto` installs for you. xcross publishes no macOS binary, and macOS runners have Xcode anyway.
 
-The action installs the xcross release matching its own tag: `arxdeus/xcross@v2.3.0` runs xcross v2.3.0. The moving major tag `@v2` and a commit SHA install the latest release unless you set `xcross-version`.
+The action installs the xcross release matching its own tag: `guihuayufeiguohai/xcross@v2.3.0` runs xcross v2.3.0. The moving major tag `@v2` and a commit SHA install the latest release unless you set `xcross-version`.
 
 <details>
 <summary>All inputs</summary>
@@ -163,7 +163,7 @@ Without the CI/CD Catalog, include the template from the xcross tag (GitLab 17.0
 
 ```yaml
 include:
-  - remote: https://raw.githubusercontent.com/arxdeus/xcross/v2.3.0/ci/gitlab/templates/build.yml
+  - remote: https://raw.githubusercontent.com/guihuayufeiguohai/xcross/v2.3.0/ci/gitlab/templates/build.yml
 ```
 
 The component adds one job, `xcross-ios`, on a Linux runner. The default image is `ghcr.io/cirruslabs/flutter:stable`. For Compose, pass an image with JDK 21, such as `eclipse-temurin:21-jdk-noble`. For Swift / Xcode builds (`framework: swift` or `auto`), any supported Ubuntu/Debian base image works (`toolchain: auto` installs Swift and LLVM). Its defaults read these CI/CD variables: `XCODE_XIP_URL`, `APP_STORE_CONNECT_KEY_ID`, `APP_STORE_CONNECT_ISSUER_ID`, `APP_STORE_CONNECT_PRIVATE_KEY` (base64, or a File variable) and `XCROSS_CI_SIGNING_STATE` (base64, or a File variable). It also forwards `project`, `scheme`, `product`, `bundle-id` and `app-name` for Swift/Xcode builds.
@@ -241,7 +241,7 @@ The SDK is patched for one Swift toolchain (see [Darwin SDK](darwin-sdk.md#swift
 The driver runs anywhere bash does. Each subcommand reads `XCROSS_*` variables and exports what later steps need to `$XCROSS_CI_HOME/env.sh`:
 
 ```sh
-curl -fsSLO https://raw.githubusercontent.com/arxdeus/xcross/v2.3.0/ci/xcross-ci.sh
+curl -fsSLO https://raw.githubusercontent.com/guihuayufeiguohai/xcross/v2.3.0/ci/xcross-ci.sh
 export XCROSS_CI_HOME="$PWD/.xcross-ci"
 set -e
 bash xcross-ci.sh install-xcross

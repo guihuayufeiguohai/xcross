@@ -132,7 +132,7 @@ spec:
       default: latest
     ci-ref:
       description: >-
-        Git ref of arxdeus/xcross to fetch ci/xcross-ci.sh from. Empty uses
+        Git ref of guihuayufeiguohai/xcross to fetch ci/xcross-ci.sh from. Empty uses
         the resolved xcross release tag.
       default: ''
     swift-version:
@@ -233,12 +233,12 @@ spec:
       if [ -z "$ref" ]; then
         ref="$XCROSS_VERSION"
         if [ "$ref" = latest ]; then
-          ref="$(curl -fsSL -o /dev/null -w '%{url_effective}' https://github.com/arxdeus/xcross/releases/latest)"
+          ref="$(curl -fsSL -o /dev/null -w '%{url_effective}' https://github.com/guihuayufeiguohai/xcross/releases/latest)"
           ref="${ref##*/}"
         fi
       fi
-      echo "Fetching ci/xcross-ci.sh from arxdeus/xcross@$ref"
-      curl -fsSL --retry 5 "https://raw.githubusercontent.com/arxdeus/xcross/$ref/ci/xcross-ci.sh" \
+      echo "Fetching ci/xcross-ci.sh from guihuayufeiguohai/xcross@$ref"
+      curl -fsSL --retry 5 "https://raw.githubusercontent.com/guihuayufeiguohai/xcross/$ref/ci/xcross-ci.sh" \
         -o "$XCROSS_CI_DIR/xcross-ci.sh"
       # File-type CI/CD variables hold a path; xcross-ci.sh reads both forms.
       if [ -n "$XCROSS_ASC_PRIVATE_KEY_INPUT" ] && [ -f "$XCROSS_ASC_PRIVATE_KEY_INPUT" ]; then

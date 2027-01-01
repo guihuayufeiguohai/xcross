@@ -3,8 +3,8 @@ description: >-
   Resolve and install Darwin/iOS SDK artifact bundles from Xcode.xip on
   Linux and Windows, plus ld64.lld discovery.
 version: 1.0.0
-repository: https://github.com/arxdeus/xcross
-homepage: https://github.com/arxdeus/xcross
+repository: https://github.com/guihuayufeiguohai/xcross
+homepage: https://github.com/guihuayufeiguohai/xcross
 topics:
   - ios
   - sdk

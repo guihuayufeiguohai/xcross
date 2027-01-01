@@ -3,7 +3,7 @@
 Apple Developer tooling for Dart: GrandSlam / Anisette login, App Store Connect
 provisioning, and in-process codesigning.
 
-Used by [xcross](https://github.com/arxdeus/xcross) to authenticate, provision
+Used by [xcross](https://github.com/guihuayufeiguohai/xcross) to authenticate, provision
 development identities, and sign iOS `.app` bundles on Linux and Windows
 without Xcode.
 
@@ -204,4 +204,4 @@ See `LICENSE` for the package license text.
 
 ## Related
 
-Part of the [xcross](https://github.com/arxdeus/xcross) monorepo.
+Part of the [xcross](https://github.com/guihuayufeiguohai/xcross) monorepo.

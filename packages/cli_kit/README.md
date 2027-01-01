@@ -1,6 +1,6 @@
 # cli_kit
 
-Shared CLI utilities used by [xcross](https://github.com/arxdeus/xcross) and
+Shared CLI utilities used by [xcross](https://github.com/guihuayufeiguohai/xcross) and
 related tools: status-line logging, process runners, downloads with progress,
 and host privilege helpers.
 
@@ -55,4 +55,4 @@ Future<void> useCliTools<T extends PlatformHostInterface>({
 
 ## Related
 
-Part of the [xcross](https://github.com/arxdeus/xcross) monorepo.
+Part of the [xcross](https://github.com/guihuayufeiguohai/xcross) monorepo.

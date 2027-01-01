@@ -126,7 +126,7 @@ describe "xcross follow-ups" do
       expect(h.normalize_version(nil)).to eq("latest")
       expect(h.normalize_version("preinstalled")).to eq("preinstalled")
       body = JSON.dump([{ tag_name: "v3.0.0" }, { tag_name: "v2.3.0-rc1" }, { tag_name: "v2.2.1" }, { tag_name: "v2.2.0" }])
-      expect(h).to receive(:github_get).with("https://api.github.com/repos/arxdeus/xcross/releases?per_page=100").twice.and_return(body)
+      expect(h).to receive(:github_get).with("https://api.github.com/repos/guihuayufeiguohai/xcross/releases?per_page=100").twice.and_return(body)
       expect(h.normalize_version("v2")).to eq("v2.2.1")
       expect(h.normalize_version("2")).to eq("v2.2.1")
     end

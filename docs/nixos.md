@@ -18,7 +18,7 @@ Nothing here needs `nix-ld`, an FHS environment, or `xcross setup`.
 ```nix
 {
   inputs = {
-    xcross.url = "github:arxdeus/xcross";
+    xcross.url = "github:guihuayufeiguohai/xcross";
     nixpkgs.follows = "xcross/nixpkgs";
   };
 
@@ -146,7 +146,7 @@ xcross = xcross.packages.${system}.xcross.overrideAttrs { src = ./xcross-linux-x
 
 | Output                                 | Purpose                                                                                                                                                                                                                                                                     |
 | -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `packages.<system>.xcross` (`default`) | The wrapped CLI, for `nix run github:arxdeus/xcross` or `environment.systemPackages`.                                                                                                                                                                                       |
+| `packages.<system>.xcross` (`default`) | The wrapped CLI, for `nix run github:guihuayufeiguohai/xcross` or `environment.systemPackages`.                                                                                                                                                                                       |
 | `packages.<system>.swiftToolchain`     | The patched swift.org toolchain.                                                                                                                                                                                                                                            |
 | `packages.<system>.pymobiledevice3`    | pymobiledevice3, see `setup/nix/pymobiledevice3/README.md`.                                                                                                                                                                                                                 |
 | `overlays.default`                     | Adds `pkgs.xcross` (the CLI) and `pkgs.xcrossPackages`, the full scope built from your package set (`swiftToolchain`, `runtimePackages`, `mkXcrossShell`, `mkXcrossConfig`, `mkXcrossSettings`, ...), e.g. `pkgs.xcrossPackages.mkXcrossShell { flutter = pkgs.flutter; }`. |

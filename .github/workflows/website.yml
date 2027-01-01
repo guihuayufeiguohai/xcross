@@ -19,7 +19,7 @@ name: Publish website
 #   ssh-keygen -t ed25519 -N '' -C xcross-website-deploy -f key
 #   gh repo deploy-key add key.pub --repo arxdeus/xcross_website \
 #     --title 'xcross release: website build'
-#   gh secret set XCROSS_WEBSITE_DEPLOY_KEY --repo arxdeus/xcross < key
+#   gh secret set XCROSS_WEBSITE_DEPLOY_KEY --repo guihuayufeiguohai/xcross < key
 
 on:
   workflow_call:

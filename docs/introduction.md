@@ -140,4 +140,4 @@ shield | Security | Credentials, verification and network endpoints. | security.
 
 ## License and credits
 
-xcross is [AGPL-3.0](../LICENSE) licensed (since 2.0) and lives at [github.com/arxdeus/xcross](https://github.com/arxdeus/xcross). It builds on ideas from [xtool](https://github.com/xtool-org/xtool), [Provision](https://github.com/Dadoum/Provision) and [anisette-v3-server](https://github.com/Dadoum/anisette-v3-server).
+xcross is [AGPL-3.0](../LICENSE) licensed (since 2.0) and lives at [github.com/guihuayufeiguohai/xcross](https://github.com/guihuayufeiguohai/xcross). It builds on ideas from [xtool](https://github.com/xtool-org/xtool), [Provision](https://github.com/Dadoum/Provision) and [anisette-v3-server](https://github.com/Dadoum/anisette-v3-server).

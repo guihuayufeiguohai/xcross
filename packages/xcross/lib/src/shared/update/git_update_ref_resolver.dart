@@ -63,7 +63,7 @@ final class GitUpdateRefResolver {
                .createTemp(prefix)),
        _deleteDirectory = deleteDirectory ?? _defaultDeleteDirectory;
 
-  static const repoUrl = 'https://github.com/arxdeus/xcross.git';
+  static const repoUrl = 'https://github.com/guihuayufeiguohai/xcross.git';
 
   final RunGitProcess _run;
   final CreateTempDirectory _createTempDirectory;

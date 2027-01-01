@@ -27,7 +27,7 @@ Changes from anyone else arrive as pull requests and are reviewed by a committer
 | `lib\OpenAppleMacrosServer.exe`       | no, built from [OpenAppleMacros](https://github.com/xtool-org/OpenAppleMacros) |
 | Swift and MSVC runtime DLLs in `lib\` | not by xcross, shipped as their publishers provide them                        |
 
-GitHub-hosted runners build the executables from the tagged commit in [`release.yml`](https://github.com/arxdeus/xcross/blob/main/.github/workflows/release.yml). SignPath receives them only after all tests have passed.
+GitHub-hosted runners build the executables from the tagged commit in [`release.yml`](https://github.com/guihuayufeiguohai/xcross/blob/main/.github/workflows/release.yml). SignPath receives them only after all tests have passed.
 
 ## Check a signature
 
@@ -35,7 +35,7 @@ GitHub-hosted runners build the executables from the tagged commit in [`release.
 Get-AuthenticodeSignature "$env:LOCALAPPDATA\xcross\bin\xcross.exe" | Format-List Status, SignerCertificate
 ```
 
-A signed release reports `Valid` and names `SignPath Foundation` as the signer. Report a signed file that looks wrong in the [issue tracker](https://github.com/arxdeus/xcross/issues) or to [support@signpath.io](mailto:support@signpath.io).
+A signed release reports `Valid` and names `SignPath Foundation` as the signer. Report a signed file that looks wrong in the [issue tracker](https://github.com/guihuayufeiguohai/xcross/issues) or to [support@signpath.io](mailto:support@signpath.io).
 
 ## Privacy policy
 

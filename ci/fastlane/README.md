@@ -1,16 +1,16 @@
 <!--
 Copyright (c) 2026 Artemis Kushner <hello@arxdeus.dev>
-xcross: https://github.com/arxdeus/xcross
+xcross: https://github.com/guihuayufeiguohai/xcross
 SPDX-License-Identifier: AGPL-3.0-only
 -->
 
 # fastlane-plugin-xcross
 
-Official [fastlane](https://fastlane.tools) plugin for [xcross](https://github.com/arxdeus/xcross). It builds and signs Flutter, Compose Multiplatform, and Swift/Xcode iOS apps on **Linux and Windows** (and macOS with a local xcross build), so iOS lanes can run on ordinary CI runners.
+Official [fastlane](https://fastlane.tools) plugin for [xcross](https://github.com/guihuayufeiguohai/xcross). It builds and signs Flutter, Compose Multiplatform, and Swift/Xcode iOS apps on **Linux and Windows** (and macOS with a local xcross build), so iOS lanes can run on ordinary CI runners.
 
 ```ruby
 # fastlane/Pluginfile
-gem "fastlane-plugin-xcross", git: "https://github.com/arxdeus/xcross", glob: "ci/fastlane/*.gemspec"
+gem "fastlane-plugin-xcross", git: "https://github.com/guihuayufeiguohai/xcross", glob: "ci/fastlane/*.gemspec"
 ```
 
 Then `bundle install` (or `fastlane install_plugins`).

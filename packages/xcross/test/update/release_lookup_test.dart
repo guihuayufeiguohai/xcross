@@ -93,7 +93,7 @@ void main() {
         '1.3.0',
       );
       expect(
-        ReleaseLookup.tagFromReleaseUrl('/arxdeus/xcross/releases/tag/v1.3.0'),
+        ReleaseLookup.tagFromReleaseUrl('/guihuayufeiguohai/xcross/releases/tag/v1.3.0'),
         'v1.3.0',
       );
     });

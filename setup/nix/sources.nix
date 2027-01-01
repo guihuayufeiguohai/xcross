@@ -9,11 +9,11 @@
     version = "2.1.3";
     sources = {
       x86_64-linux = {
-        url = "https://github.com/arxdeus/xcross/releases/download/v${version}/xcross-linux-x64.tar.gz";
+        url = "https://github.com/guihuayufeiguohai/xcross/releases/download/v${version}/xcross-linux-x64.tar.gz";
         hash = "sha256-O/nWO8BQ90/s2BVUp2ADIa4BaJIRi/S3I915W2b7prc=";
       };
       aarch64-linux = {
-        url = "https://github.com/arxdeus/xcross/releases/download/v${version}/xcross-linux-arm64.tar.gz";
+        url = "https://github.com/guihuayufeiguohai/xcross/releases/download/v${version}/xcross-linux-arm64.tar.gz";
         hash = "sha256-2G1Glh7VTsFYD11AcxsgfrZeg4HF2uMIcUtU7/bqvok=";
       };
     };

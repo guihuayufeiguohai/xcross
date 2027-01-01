@@ -14,7 +14,7 @@ import 'package:xcross/src/shared/config/config.dart';
 /// Child processes such as native-assets hooks run those tools from `PATH`,
 /// so a Swift toolchain's `bin` listed there makes them pick its host-only
 /// clang and lld even though xcross itself resolves a stock LLVM.
-/// ([#148](https://github.com/arxdeus/xcross/issues/148))
+/// ([#148](https://github.com/guihuayufeiguohai/xcross/issues/148))
 @internal
 final class ConfigPathShadowCheck<T extends PlatformHostInterface> {
   ConfigPathShadowCheck({

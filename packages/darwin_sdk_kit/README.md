@@ -3,7 +3,7 @@
 Resolve and install Darwin/iOS SDK artifact bundles (from `Xcode.xip`) and find
 a usable `ld64.lld` on Linux and Windows.
 
-Used by [xcross](https://github.com/arxdeus/xcross) to build iOS apps without
+Used by [xcross](https://github.com/guihuayufeiguohai/xcross) to build iOS apps without
 installing Xcode or macOS. The Xcode archive is SDK input only — do not
 redistribute extracted Apple SDK contents.
 
@@ -60,5 +60,5 @@ Default install location: `~/.config/xcross/swift-sdks/…` (or
 
 ## Related
 
-Part of the [xcross](https://github.com/arxdeus/xcross) monorepo. Depends on
-[`cli_kit`](https://github.com/arxdeus/xcross/tree/main/packages/cli_kit).
+Part of the [xcross](https://github.com/guihuayufeiguohai/xcross) monorepo. Depends on
+[`cli_kit`](https://github.com/guihuayufeiguohai/xcross/tree/main/packages/cli_kit).

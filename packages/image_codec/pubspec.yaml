@@ -4,8 +4,8 @@ description: >-
   (HEVC and AV1 intra) decoders, ICC color conversion and premultiplied BGRA
   bitmaps, with no native code.
 version: 1.0.0
-repository: https://github.com/arxdeus/xcross
-homepage: https://github.com/arxdeus/xcross
+repository: https://github.com/guihuayufeiguohai/xcross
+homepage: https://github.com/guihuayufeiguohai/xcross
 topics:
   - image
   - svg

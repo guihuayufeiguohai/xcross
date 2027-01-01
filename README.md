@@ -7,9 +7,9 @@
   </picture>
 </a>
 
-[![Latest release](https://img.shields.io/github/v/release/arxdeus/xcross?style=flat-square&label=release&color=9dc3f6&labelColor=1b2330)](https://github.com/arxdeus/xcross/releases)
-[![Integration Tests](https://img.shields.io/github/actions/workflow/status/arxdeus/xcross/integration.yml?branch=main&style=flat-square&label=tests&labelColor=1b2330)](https://github.com/arxdeus/xcross/actions/workflows/integration.yml)
-[![GitHub stars](https://img.shields.io/github/stars/arxdeus/xcross?style=flat-square&label=stars&color=9dc3f6&labelColor=1b2330)](https://github.com/arxdeus/xcross/stargazers)
+[![Latest release](https://img.shields.io/github/v/release/guihuayufeiguohai/xcross?style=flat-square&label=release&color=9dc3f6&labelColor=1b2330)](https://github.com/guihuayufeiguohai/xcross/releases)
+[![Integration Tests](https://img.shields.io/github/actions/workflow/status/guihuayufeiguohai/xcross/integration.yml?branch=main&style=flat-square&label=tests&labelColor=1b2330)](https://github.com/guihuayufeiguohai/xcross/actions/workflows/integration.yml)
+[![GitHub stars](https://img.shields.io/github/stars/guihuayufeiguohai/xcross?style=flat-square&label=stars&color=9dc3f6&labelColor=1b2330)](https://github.com/guihuayufeiguohai/xcross/stargazers)
 [![License: AGPL v3](https://img.shields.io/badge/license-AGPL--3.0-9dc3f6?style=flat-square&labelColor=1b2330)](LICENSE)
 
 [Website](https://xcross.sh) • [Demo video](https://youtu.be/L8xhsSMJ8fU) • [Install](#installation) • [Quick start](#quick-start) • [CI/CD](#cicd) • [Docs](#documentation) • [FAQ](#faq)
@@ -52,19 +52,19 @@ The installers download the latest release, add xcross to your `PATH`, and print
 **Windows** (PowerShell):
 
 ```powershell
-irm https://raw.githubusercontent.com/arxdeus/xcross/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/guihuayufeiguohai/xcross/main/install.ps1 | iex
 ```
 
 **Linux:**
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/arxdeus/xcross/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/guihuayufeiguohai/xcross/main/install.sh | sh
 ```
 
 **macOS** has no prebuilt release. Build from a checkout (needs Dart):
 
 ```sh
-git clone https://github.com/arxdeus/xcross && cd xcross && ./install.sh --local
+git clone https://github.com/guihuayufeiguohai/xcross && cd xcross && ./install.sh --local
 ```
 
 **NixOS / Nix:** the repository is a flake with xcross and its toolchain. See [NixOS](docs/nixos.md).
@@ -77,8 +77,8 @@ Every release archive carries a [SLSA build provenance attestation](https://docs
 
 ```sh
 gh attestation verify xcross-linux-x64.tar.gz \
-  --repo arxdeus/xcross \
-  --signer-workflow arxdeus/xcross/.github/workflows/release.yml \
+  --repo guihuayufeiguohai/xcross \
+  --signer-workflow guihuayufeiguohai/xcross/.github/workflows/release.yml \
   --source-digest <commit-sha-from-the-release-notes>
 ```
 
@@ -230,7 +230,7 @@ A [GitHub Action](action.yml), a [GitLab CI/CD component](ci/gitlab/README.md) a
 ```yaml
 - uses: subosito/flutter-action@v2
 - id: xcross
-  uses: arxdeus/xcross@v2
+  uses: guihuayufeiguohai/xcross@v2
   with:
     xcode-xip: ${{ secrets.XCODE_XIP_URL }}
     sign: true
@@ -350,7 +350,7 @@ Thanks to the maintainers of these projects. xcross took and adapted a lot from 
 xcross is free and open source. If it saves you a Mac, consider giving back:
 
 - **Contribute** - pull requests are welcome, from typo fixes to new features.
-- **Report** - found a bug or missing a feature? [Open an issue](https://github.com/arxdeus/xcross/issues).
+- **Report** - found a bug or missing a feature? [Open an issue](https://github.com/guihuayufeiguohai/xcross/issues).
 - **Donate** - support ongoing development:
 
   [![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/E1E0I3G2D)

@@ -109,7 +109,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('run_id', type=int)
     parser.add_argument('--attempt', type=int, help='default: latest attempt only')
-    parser.add_argument('--repo', '-R', default='arxdeus/xcross')
+    parser.add_argument('--repo', '-R', default='guihuayufeiguohai/xcross')
     args = parser.parse_args()
     if not re.fullmatch(r'[\w-]+/[\w.-]+', args.repo):
         parser.error('expected OWNER/REPO')

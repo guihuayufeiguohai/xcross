@@ -26,7 +26,7 @@ abstract final class ObjCFastStubRewriter {
   /// file-relative value. The first ObjC class whose `name` landed past the
   /// break then makes `objc::ObjectHashTable::forEachObject` dereference an
   /// unrebased address, and the process dies in `dyld4::PrebuiltObjC` before
-  /// `main` (arxdeus/xcross: AppAuth's `OID*` classes on a Firebase app).
+  /// `main` (guihuayufeiguohai/xcross: AppAuth's `OID*` classes on a Firebase app).
   static const _chainedTargetMask = 0xFFFFFFFFF; // bits 0-35
 
   /// Target address held by a chained-fixup slot.

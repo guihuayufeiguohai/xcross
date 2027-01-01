@@ -1,7 +1,7 @@
 # xcross GitLab CI/CD component
 
 Build and sign Flutter, Compose Multiplatform, and Swift/Xcode iOS apps on
-GitLab's Linux runners with [xcross](https://github.com/arxdeus/xcross). No Mac,
+GitLab's Linux runners with [xcross](https://github.com/guihuayufeiguohai/xcross). No Mac,
 no Xcode.
 
 The component adds one job that:
@@ -32,7 +32,7 @@ GitLab 17.0+):
 
 ```yaml
 include:
-  - remote: https://raw.githubusercontent.com/arxdeus/xcross/v2.3.0/ci/gitlab/templates/build.yml
+  - remote: https://raw.githubusercontent.com/guihuayufeiguohai/xcross/v2.3.0/ci/gitlab/templates/build.yml
     inputs:
       mode: release
 ```
@@ -106,7 +106,7 @@ the identity once and pass it to every run:
 # On your machine, with the same API key CI uses:
 xcross auth --issuer-id <uuid> --key-id <id> --private-key AuthKey_<id>.p8
 xcross flutter build --sign -u <UDID>      # issues the certificate once
-curl -fsSL https://raw.githubusercontent.com/arxdeus/xcross/main/ci/xcross-ci.sh |
+curl -fsSL https://raw.githubusercontent.com/guihuayufeiguohai/xcross/main/ci/xcross-ci.sh |
   bash -s export-signing-state > signing-state.b64
 ```
 
@@ -208,7 +208,7 @@ installs on the devices registered on your team.
 
 ## Publishing (maintainers)
 
-`ci/gitlab` of [arxdeus/xcross](https://github.com/arxdeus/xcross) is the
+`ci/gitlab` of [guihuayufeiguohai/xcross](https://github.com/guihuayufeiguohai/xcross) is the
 root of the GitLab catalog project. Mirror it on each xcross release and push
 the release tag there without the `v` prefix; its `.gitlab-ci.yml` creates
 the GitLab release that publishes the component version.

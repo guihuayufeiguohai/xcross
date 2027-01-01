@@ -12,7 +12,7 @@ import 'package:xcross/src/shared/update/internal/http_result.dart';
 
 /// GitHub repository publishing the xcross releases.
 @internal
-const xcrossRepo = 'arxdeus/xcross';
+const xcrossRepo = 'guihuayufeiguohai/xcross';
 
 /// Base URL for a release's downloadable assets.
 @internal

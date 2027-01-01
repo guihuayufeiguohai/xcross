@@ -86,7 +86,7 @@ stdenv.mkDerivation {
 
   meta = {
     description = "Build, run, and hot-reload Flutter and Compose iOS apps from Linux";
-    homepage = "https://github.com/arxdeus/xcross";
+    homepage = "https://github.com/guihuayufeiguohai/xcross";
     # xcross itself is AGPL-3.0 (LICENSE carries no "or later" grant). The
     # archive also bundles Apache-2.0 code (Swift runtime, OpenAppleMacros),
     # see THIRD_PARTY_LICENSES.

@@ -120,8 +120,8 @@ Every release archive is signed with a SLSA build provenance attestation binding
 
 ```sh
 gh attestation verify xcross-linux-x64.tar.gz \
-  --repo arxdeus/xcross \
-  --signer-workflow arxdeus/xcross/.github/workflows/release.yml \
+  --repo guihuayufeiguohai/xcross \
+  --signer-workflow guihuayufeiguohai/xcross/.github/workflows/release.yml \
   --source-digest <commit-sha-from-the-release-notes>
 ```
 
@@ -145,7 +145,7 @@ Artifact | Source | Check
 Flutter engine artifacts | `storage.googleapis.com/flutter_infra_release` | pinned to your SDK's engine revision
 iOS AOT `gen_snapshot` (Linux, Windows) | `github.com/arxdeus/xcross_gen_snapshot` releases | engine revision + SHA-256 of the zip + SHA-256 of the executable
 Kotlin/Native prebuilt | `repo.maven.apache.org` | HTTPS from Maven Central, no pinned per-version digest
-Setup scripts | `raw.githubusercontent.com/arxdeus/xcross/<tag>` | SHA-256 shown and confirmed
+Setup scripts | `raw.githubusercontent.com/guihuayufeiguohai/xcross/<tag>` | SHA-256 shown and confirmed
 xcross releases | GitHub releases | `SHA256SUMS.txt`, SLSA attestation
 ```
 

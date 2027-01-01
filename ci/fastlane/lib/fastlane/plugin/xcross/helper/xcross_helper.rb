@@ -24,7 +24,7 @@ module Fastlane
     # Shared logic for the xcross actions. Every xcross invocation goes
     # through #run with an argv array, never a shell string.
     class XcrossHelper
-      RELEASES = "https://github.com/arxdeus/xcross/releases".freeze
+      RELEASES = "https://github.com/guihuayufeiguohai/xcross/releases".freeze
       USAGE_EXIT_CODE = 64
       STATE_ROOT_FILES = %w[grandslam-session.json local.key anisette-state.json].freeze
       SDK_INFO = File.join("swift-sdks", "xcross-darwin.artifactbundle", "info.json").freeze
@@ -552,7 +552,7 @@ module Fastlane
       end
 
       def self.resolve_major(major)
-        releases = JSON.parse(github_get("https://api.github.com/repos/arxdeus/xcross/releases?per_page=100"))
+        releases = JSON.parse(github_get("https://api.github.com/repos/guihuayufeiguohai/xcross/releases?per_page=100"))
         tag = releases.map { |r| r["tag_name"].to_s }.find { |t| t =~ /\Av#{major}\.\d+\.\d+\z/ }
         UI.user_error!("No xcross release matches v#{major}.x.y") unless tag
         UI.message("Resolved xcross v#{major} to #{tag}")

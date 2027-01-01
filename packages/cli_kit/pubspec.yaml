@@ -3,8 +3,8 @@ description: >-
   Shared CLI utilities — logging/spinners, process runners, downloads,
   and host privilege helpers.
 version: 1.0.0
-repository: https://github.com/arxdeus/xcross
-homepage: https://github.com/arxdeus/xcross
+repository: https://github.com/guihuayufeiguohai/xcross
+homepage: https://github.com/guihuayufeiguohai/xcross
 topics:
   - cli
   - logging

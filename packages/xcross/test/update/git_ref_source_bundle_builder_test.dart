@@ -305,7 +305,7 @@ void main() {
           equals([
             FixtureProcessCall('git', [
               'clone',
-              'https://github.com/arxdeus/xcross.git',
+              'https://github.com/guihuayufeiguohai/xcross.git',
               repo.path,
             ]),
             FixtureProcessCall('git', const [

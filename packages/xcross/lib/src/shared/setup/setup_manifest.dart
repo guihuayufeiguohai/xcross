@@ -104,7 +104,7 @@ final class SetupManifest {
   /// The manifest of the release this binary was built from; development
   /// builds follow `main`.
   static const defaultSource =
-      'https://raw.githubusercontent.com/arxdeus/xcross/'
+      'https://raw.githubusercontent.com/guihuayufeiguohai/xcross/'
       '${XcrossVersion.isReleased ? 'v${XcrossVersion.current}' : 'main'}'
       '/setup/managers.yaml';
 

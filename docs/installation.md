@@ -6,11 +6,11 @@ description: Install xcross on Windows or Linux with a one-line installer.
 The installer downloads the latest release, adds `xcross` to `PATH`, and lists anything missing. Builds ship for Windows x64 / ARM64 and Linux x64 / arm64. On Windows on ARM it picks the native ARM64 build, even from an emulated x64 PowerShell.
 
 ```powershell tab="Windows"
-irm https://raw.githubusercontent.com/arxdeus/xcross/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/guihuayufeiguohai/xcross/main/install.ps1 | iex
 ```
 
 ```sh tab="Linux"
-curl -fsSL https://raw.githubusercontent.com/arxdeus/xcross/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/guihuayufeiguohai/xcross/main/install.sh | sh
 ```
 
 ## Then
@@ -71,7 +71,7 @@ XCROSS_VERSION=v2.1.3 INSTALL_DIR="$HOME/.local/bin" sh install.sh
 
 ```powershell
 $env:XCROSS_INSTALL_DIR = 'D:\tools\xcross'
-irm https://raw.githubusercontent.com/arxdeus/xcross/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/guihuayufeiguohai/xcross/main/install.ps1 | iex
 ```
 
 ## What the installer does
@@ -102,8 +102,8 @@ Every archive carries a SLSA build provenance attestation tying it to the commit
 
 ```sh
 gh attestation verify xcross-linux-x64.tar.gz \
-  --repo arxdeus/xcross \
-  --signer-workflow arxdeus/xcross/.github/workflows/release.yml
+  --repo guihuayufeiguohai/xcross \
+  --signer-workflow guihuayufeiguohai/xcross/.github/workflows/release.yml
 ```
 
 ## Update, completion

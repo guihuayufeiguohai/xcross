@@ -175,8 +175,8 @@ describe Fastlane::Helper::XcrossHelper do
       expect(h.asset_name("linux", "x64")).to eq("xcross-linux-x64.tar.gz")
       expect(h.asset_name("windows", "arm64")).to eq("xcross-windows-arm64.zip")
       expect { h.asset_name("macos", "arm64") }.to raise_error(err, /install.sh --local/)
-      expect(h.asset_url("latest", "a.tar.gz")).to eq("https://github.com/arxdeus/xcross/releases/latest/download/a.tar.gz")
-      expect(h.asset_url("v2.2.0", "a.tar.gz")).to eq("https://github.com/arxdeus/xcross/releases/download/v2.2.0/a.tar.gz")
+      expect(h.asset_url("latest", "a.tar.gz")).to eq("https://github.com/guihuayufeiguohai/xcross/releases/latest/download/a.tar.gz")
+      expect(h.asset_url("v2.2.0", "a.tar.gz")).to eq("https://github.com/guihuayufeiguohai/xcross/releases/download/v2.2.0/a.tar.gz")
     end
 
     it "parses and verifies sha256" do

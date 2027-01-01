@@ -32,7 +32,7 @@
 
 set -euo pipefail
 
-XCROSS_REPO="${XCROSS_REPO:-arxdeus/xcross}"
+XCROSS_REPO="${XCROSS_REPO:-guihuayufeiguohai/xcross}"
 # Release downloads; point it at a mirror for air-gapped runners.
 XCROSS_RELEASES_URL="${XCROSS_RELEASES_URL:-https://github.com/$XCROSS_REPO/releases}"
 XCROSS_CI_HOME="${XCROSS_CI_HOME:-${RUNNER_TEMP:-${TMPDIR:-/tmp}}/xcross-ci}"

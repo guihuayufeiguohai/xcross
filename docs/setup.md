@@ -40,7 +40,7 @@ xcross setup                    # Homebrew
 
 ```text
 Setup script   apt.sh
-Source         https://raw.githubusercontent.com/arxdeus/xcross/v…/setup/apt.sh
+Source         https://raw.githubusercontent.com/guihuayufeiguohai/xcross/v…/setup/apt.sh
 Cached at      ~/.cache/setup-scripts/<sha256>.sh
 SHA-256        <sha256>
 Command        /bin/sh ~/.cache/setup-scripts/<sha256>.sh

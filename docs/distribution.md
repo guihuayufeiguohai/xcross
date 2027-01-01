@@ -15,7 +15,7 @@ play | TestFlight | finish compliance and testing setup
 ```
 
 > [!IMPORTANT]
-> This feature is unreleased. The provisioning and upload tests use simulated Apple responses. An xcross-built IPA signed externally has passed TestFlight ([#191](https://github.com/arxdeus/xcross/issues/191)), but that does not validate this new native distribution flow. Check a real upload before relying on it for a release.
+> This feature is unreleased. The provisioning and upload tests use simulated Apple responses. An xcross-built IPA signed externally has passed TestFlight ([#191](https://github.com/guihuayufeiguohai/xcross/issues/191)), but that does not validate this new native distribution flow. Check a real upload before relying on it for a release.
 
 ## How this differs from Flutter on a Mac
 
@@ -131,7 +131,7 @@ bash ci/xcross-ci.sh export-signing-state > signing-state.b64
 Store the contents as a secret and delete the local file. In every integration, upload requires the `app-store` export method and fails at the start otherwise, and it uploads only the `.ipa` written by the current build. The archive includes distribution and development identities, not the profiles. Profiles are reissued on each online build. Without this secret, each fresh runner issues another certificate until the team reaches Apple's quota.
 
 ```yaml tab="GitHub Actions"
-- uses: arxdeus/xcross@v2
+- uses: guihuayufeiguohai/xcross@v2
   with:
     export-method: app-store
     build-number: ${{ github.run_number }}

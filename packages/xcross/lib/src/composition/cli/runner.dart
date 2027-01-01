@@ -495,7 +495,7 @@ abstract final class XcrossCli {
     // the background color on many dark palettes and rendered invisible.
     log.logStatus(
       '${a.bold}${a.magenta}xcross${a.none}'
-      ' ${log.dim('· github.com/arxdeus/xcross')}'
+      ' ${log.dim('· github.com/guihuayufeiguohai/xcross')}'
       '\n',
     );
   }
