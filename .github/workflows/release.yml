@@ -30,6 +30,9 @@ jobs:
   full-ci:
     name: Full CI
     needs: preflight
+    # Forks have no Darwin SDK cache or upstream secrets, so the full suite
+    # cannot run there; the fork's release job gates on the build jobs instead.
+    if: github.repository == 'arxdeus/xcross'
     permissions:
       actions: read
       checks: read
@@ -530,6 +533,8 @@ jobs:
 
   packages:
     needs: verify-release
+    # Only the upstream repository may publish to pub.dev and RubyGems.
+    if: github.repository == 'arxdeus/xcross'
     permissions:
       contents: read
       id-token: write
@@ -539,9 +544,17 @@ jobs:
 
   release:
     name: Publish GitHub release
-    needs: [verify-release, sign-windows]
+    needs: [preflight, build, build-windows, verify-release, sign-windows]
     if: >-
-      !cancelled() && needs.verify-release.result == 'success' &&
+      !cancelled() &&
+      (
+        needs.verify-release.result == 'success' ||
+        (github.repository != 'arxdeus/xcross' &&
+         github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') &&
+         needs.preflight.result == 'success' &&
+         needs.build.result == 'success' &&
+         needs.build-windows.result == 'success')
+      ) &&
       needs.sign-windows.result != 'cancelled'
     runs-on: ubuntu-24.04
     permissions:
@@ -697,7 +710,7 @@ jobs:
   website:
     name: Publish xcross.sh
     needs: release
-    if: "!cancelled() && needs.release.result == 'success'"
+    if: "github.repository == 'arxdeus/xcross' && !cancelled() && needs.release.result == 'success'"
     permissions:
       contents: write
     uses: ./.github/workflows/website.yml
