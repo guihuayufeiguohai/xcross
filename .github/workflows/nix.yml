@@ -128,12 +128,14 @@ jobs:
           # shellcheck disable=SC2016
           nix develop --command bash -c 'printf "PATH=%s\n" "$PATH"' >> "$GITHUB_ENV"
 
+      # Forks have no warmed Darwin SDK cache; the flake checks above still
+      # build the package, only the example build needs the SDK.
       - name: Restore Darwin SDK
-        if: env.TRUSTED == 'true'
+        if: env.TRUSTED == 'true' && github.repository == 'arxdeus/xcross'
         uses: ./.github/actions/setup-darwin-sdk
 
       - name: Build Flutter example
-        if: env.TRUSTED == 'true'
+        if: env.TRUSTED == 'true' && github.repository == 'arxdeus/xcross'
         working-directory: ${{ runner.temp }}/consumer
         run: |
           nix develop --command bash -euo pipefail <<'SH'
