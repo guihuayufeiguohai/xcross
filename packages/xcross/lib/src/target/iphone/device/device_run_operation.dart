@@ -145,7 +145,7 @@ final class DeviceRunOperation {
     if (launchDetached == null) {
       throw StateError('Detached launch handler is not configured.');
     }
-    await launchDetached(udid: device.udid, bundleId: bundleId, osMajor: major);
+    await launchDetached(udid: device.udid, bundleId: bundleId);
   }
 
   Future<Device> run({

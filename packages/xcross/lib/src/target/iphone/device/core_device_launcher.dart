@@ -189,10 +189,11 @@ final class CoreDeviceLauncher {
   /// Device transport for [udid], picking the lockdown path on iOS 15/16.
   Future<DeviceTransport> _resolveTransport(String udid) async {
     final osMajor = await _osMajor(udid);
-    return DeviceTransportResolver(
+    final transport = await DeviceTransportResolver(
       pymd,
       sockets: sockets,
     ).resolve(udid: udid, osMajor: osMajor);
+    return transport;
   }
 
   /// Reads the device's iOS major version once for transport selection.
