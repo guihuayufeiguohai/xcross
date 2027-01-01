@@ -8,6 +8,7 @@ import 'package:dart_mobile_device/shared/network/device_sockets.dart';
 import 'package:dart_mobile_device/src/shared/device/models/tunnel.dart';
 import 'package:dart_mobile_device/src/shared/device/transport/internal/device_transport_mode.dart';
 import 'package:dart_mobile_device/src/target/iphone/device/tunnel/kernel_tunnel_transport.dart';
+import 'package:dart_mobile_device/src/target/iphone/device/tunnel/lockdown_transport.dart';
 import 'package:dart_mobile_device/src/target/iphone/device/tunnel/tunnel_daemon.dart';
 import 'package:dart_mobile_device/src/target/iphone/device/tunnel/tunnel_discovery.dart';
 import 'package:dart_mobile_device/src/target/iphone/device/tunnel/userspace_tunnel_transport.dart';
@@ -31,9 +32,16 @@ final class DeviceTransportResolver {
   /// earned the right to spend.
   Future<DeviceTransport> resolve({
     required String udid,
+    int? osMajor,
     Duration discoveryTimeout = const Duration(seconds: 60),
     bool allowTunnelRepair = true,
   }) async {
+    // iOS 15/16 has no RSD: RSD tunnels and `--userspace` only exist from
+    // iOS 17 on. Debugserver, DVT launch and usbmux forward all work over
+    // lockdown, so those devices get their own transport.
+    if (osMajor != null && osMajor < 17) {
+      return LockdownTransport(pymd: pymd, udid: udid, sockets: sockets);
+    }
     final mode = _modeFromEnvironment();
     switch (mode) {
       case DeviceTransportMode.userspace:

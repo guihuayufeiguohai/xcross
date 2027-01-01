@@ -70,6 +70,7 @@ final class CoreDeviceLauncher {
     required String udid,
     required String bundleId,
     required CoreDeviceLaunchProfile profile,
+    int? osMajor,
     Future<bool> Function()? onRestartRequested,
   }) async {
     if (!await pymd.ensureInstalled()) {
@@ -81,7 +82,7 @@ final class CoreDeviceLauncher {
     final transport = await DeviceTransportResolver(
       pymd,
       sockets: sockets,
-    ).resolve(udid: udid);
+    ).resolve(udid: udid, osMajor: osMajor);
     pymd.runner.log.logTrace('device transport: ${transport.description}');
     try {
       await _runSession(
@@ -106,6 +107,7 @@ final class CoreDeviceLauncher {
   Future<void> launchDetached({
     required String udid,
     required String bundleId,
+    int? osMajor,
   }) async {
     if (!await pymd.ensureInstalled()) {
       throw XcrossError(
@@ -116,7 +118,7 @@ final class CoreDeviceLauncher {
     final transport = await DeviceTransportResolver(
       pymd,
       sockets: sockets,
-    ).resolve(udid: udid);
+    ).resolve(udid: udid, osMajor: osMajor);
     pymd.runner.log.logTrace('device transport: ${transport.description}');
     try {
       final int pid;
@@ -151,12 +153,14 @@ final class CoreDeviceLauncher {
   Future<void> terminateIfRunning({
     required String udid,
     required String bundleId,
+    int? osMajor,
   }) async {
     try {
       if (!await pymd.ensureInstalled()) return;
       final transport = await DeviceTransportResolver(pymd, sockets: sockets)
           .resolve(
             udid: udid,
+            osMajor: osMajor,
             discoveryTimeout: _terminateDiscoveryTimeout,
             // Best-effort cleanup: never mount a DDI or start a tunnel for it.
             // The launch that follows does that, with the budget for it.

@@ -26,18 +26,27 @@ import 'package:xcross/src/target/iphone/device/legacy_device_launcher.dart';
 typedef DeviceOsVersion = Future<String?> Function(Device device);
 @internal
 typedef TerminateInstalledApp =
-    Future<void> Function({required String udid, required String bundleId});
+    Future<void> Function({
+      required String udid,
+      required String bundleId,
+      int? osMajor,
+    });
 @internal
 typedef LaunchInstalledApp =
     Future<void> Function({
       required String udid,
       required String bundleId,
       required CoreDeviceLaunchProfile profile,
+      int? osMajor,
       Future<bool> Function()? onRestartRequested,
     });
 @internal
 typedef LaunchDetachedApp =
-    Future<void> Function({required String udid, required String bundleId});
+    Future<void> Function({
+      required String udid,
+      required String bundleId,
+      int? osMajor,
+    });
 
 @internal
 final class DeviceRunOperation {
@@ -136,29 +145,16 @@ final class DeviceRunOperation {
     String? ddiDirectory,
     ({String? version, int? major})? resolvedOsVersion,
   }) async {
-    final (:version, :major) =
-        resolvedOsVersion ?? await resolveOsVersion(device);
+    final resolved = resolvedOsVersion ?? await resolveOsVersion(device);
+    final major = resolved.major;
     if (major != null && major < 15) {
       throw XcrossError('xcross requires iOS 15 or later.');
-    }
-    if (major != null && major < 17) {
-      if (legacyLauncher == null) {
-        throw XcrossError('Native device launching requires iOS 17 or later.');
-      }
-      final fullVersion = version ?? '$major';
-      await legacyLauncher.launch(
-        udid: device.udid,
-        bundleId: bundleId,
-        osVersion: fullVersion,
-        ddi: ddiLocator?.find(fullVersion, explicitDir: ddiDirectory),
-      );
-      return;
     }
     final launchDetached = _launchDetached;
     if (launchDetached == null) {
       throw StateError('Detached launch handler is not configured.');
     }
-    await launchDetached(udid: device.udid, bundleId: bundleId);
+    await launchDetached(udid: device.udid, bundleId: bundleId, osMajor: major);
   }
 
   Future<Device> run({
@@ -178,18 +174,14 @@ final class DeviceRunOperation {
       );
     }
     final Device device;
-    final String? version;
     final int? major;
     if (prechecked != null) {
       device = prechecked.device;
-      final listed = device.osVersion?.trim();
-      version = (listed != null && listed.isNotEmpty) ? listed : null;
       major = prechecked.osMajor;
     } else {
       device = await backend.resolveDevice(selector: selector, mode: mode);
       log.logInfo('Device', '${device.name} ${log.dim(device.udid)}');
       final resolved = await resolveOsVersion(device);
-      version = resolved.version;
       major = resolved.major;
       if (major == null) {
         log.logWarn(
@@ -197,13 +189,6 @@ final class DeviceRunOperation {
           'CoreDevice path.',
         );
       }
-    }
-    if (major != null && major < 17 && legacyLauncher == null) {
-      throw XcrossError(
-        '[device.ios_unsupported] ${device.name} runs iOS $major; '
-        'xcross needs iOS 17 or later to install and launch.\n'
-        'hint: Update the device or use a device running iOS 17 or later.',
-      );
     }
     if (major != null && major < 15) {
       throw XcrossError('xcross requires iOS 15 or later.');
@@ -217,21 +202,16 @@ final class DeviceRunOperation {
       bundleId: pack.bundleId,
       projectRoot: pack.projectRoot,
     );
-    if (major != null && major < 17) {
-      final fullVersion = version ?? '$major';
-      await legacyLauncher!.launch(
-        udid: device.udid,
-        bundleId: installedBundleId,
-        osVersion: fullVersion,
-        ddi: ddiLocator?.find(fullVersion, explicitDir: ddiDirectory),
-      );
-      return device;
-    }
-    await _terminate(udid: device.udid, bundleId: installedBundleId);
+    await _terminate(
+      udid: device.udid,
+      bundleId: installedBundleId,
+      osMajor: major,
+    );
     await _launch(
       udid: device.udid,
       bundleId: installedBundleId,
       profile: launchProfile,
+      osMajor: major,
       onRestartRequested: onRestartRequested,
     );
     return device;

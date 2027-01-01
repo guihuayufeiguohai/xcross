@@ -29,7 +29,7 @@ final class DevicePrecheck {
     required this.resolveDevice,
     required this.osMajor,
     this.serviceProblem,
-    this.minimumIos = 17,
+    this.minimumIos = 15,
   });
 
   final Log log;

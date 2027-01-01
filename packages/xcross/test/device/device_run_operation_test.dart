@@ -73,7 +73,7 @@ void main() {
     },
   );
 
-  test('run rejects iOS 16 before terminate or install', () async {
+  test('run rejects iOS 14 before terminate or install', () async {
     final events = <String>[];
     final operation = DeviceRunOperation(
       log: testLog(),
@@ -85,7 +85,7 @@ void main() {
         ),
         events: events,
       ),
-      osVersion: (_) async => '16.7',
+      osVersion: (_) async => '14.8',
       terminate: ({required udid, required bundleId}) async {
         events.add('terminate');
       },
@@ -180,26 +180,13 @@ void main() {
         ),
       );
 
-      expect(events, ['resolve', 'install:/build/App.app:U16:com.app']);
-      expect(ddiCommands, [
-        [
-          'mounter',
-          'mount-developer',
-          p.join(temp.path, '16.4', DdiLocator.imageName),
-          p.join(temp.path, '16.4', '${DdiLocator.imageName}.signature'),
-          '--udid',
-          'U16',
-        ],
-        [
-          'developer',
-          'dvt',
-          'launch',
-          '--udid',
-          'U16',
-          '--',
-          'XCR-TEST.com.app',
-        ],
+      expect(events, [
+        'resolve',
+        'install:/build/App.app:U16:com.app',
+        'terminate',
+        'coredevice launch',
       ]);
+      expect(ddiCommands, isEmpty);
     },
   );
 
@@ -287,75 +274,50 @@ void main() {
       },
     );
 
-    test(
-      'uses full minor version for iOS 15/16 DDI lookup and legacy launch',
-      () async {
-        final temp = Directory.systemTemp.createTempSync('xcross-launch-ddi-');
-        addTearDown(() => temp.deleteSync(recursive: true));
-        for (final version in ['16.4', '16.10']) {
-          final dir = Directory(p.join(temp.path, version))
-            ..createSync(recursive: true);
-          File(p.join(dir.path, DdiLocator.imageName)).writeAsStringSync('dmg');
-          File(
-            p.join(dir.path, '${DdiLocator.imageName}.signature'),
-          ).writeAsStringSync('sig');
-        }
+    test('launches iOS 16 detached through the core device path', () async {
+      final events = <String>[];
+      final commands = <List<String>>[];
+      const device = Device(
+        name: 'Phone',
+        udid: 'U16',
+        type: ConnectionType.usb,
+        osVersion: '16.4',
+      );
+      final operation = DeviceRunOperation(
+        log: testLog(),
+        backend: FakeDeviceBackend(device: device, events: events),
+        osVersion: (_) async => null,
+        terminate: ({required udid, required bundleId}) async {},
+        launch:
+            ({
+              required udid,
+              required bundleId,
+              required profile,
+              onRestartRequested,
+            }) async {},
+        launchDetached: ({required udid, required bundleId, osMajor}) async {
+          events.add('detached:$udid:$bundleId:$osMajor');
+        },
+      );
 
-        final commands = <List<String>>[];
-        const device = Device(
-          name: 'Phone',
-          udid: 'U16',
-          type: ConnectionType.usb,
-          osVersion: '16.4',
-        );
-        final operation = DeviceRunOperation(
+      await operation.launchInstalled(
+        device: device,
+        bundleId: 'com.example.app',
+        ddiLocator: DdiLocator(host: _nativeDdiHost()),
+        legacyLauncher: LegacyDeviceLauncher(
           log: testLog(),
-          backend: FakeDeviceBackend(device: device, events: []),
-          osVersion: (_) async => null,
-          terminate: ({required udid, required bundleId}) async {},
-          launch:
-              ({
-                required udid,
-                required bundleId,
-                required profile,
-                onRestartRequested,
-              }) async {},
-          launchDetached: ({required udid, required bundleId}) {
-            fail('should not use detached CoreDevice launch on iOS 16');
+          run: (args, {timeout}) async {
+            commands.add(args);
+            return const CapturedProcess(0, '', '');
           },
-        );
+        ),
+      );
 
-        await operation.launchInstalled(
-          device: device,
-          bundleId: 'com.example.app',
-          ddiLocator: DdiLocator(host: _nativeDdiHost()),
-          ddiDirectory: temp.path,
-          legacyLauncher: LegacyDeviceLauncher(
-            log: testLog(),
-            run: (args, {timeout}) async {
-              commands.add(args);
-              return const CapturedProcess(0, '', '');
-            },
-          ),
-        );
+      expect(commands, isEmpty);
+      expect(events, ['detached:U16:com.example.app:16']);
+    });
 
-        expect(
-          commands.first[2],
-          p.join(temp.path, '16.4', 'DeveloperDiskImage.dmg'),
-        );
-        expect(commands.last, [
-          'developer',
-          'dvt',
-          'launch',
-          '--udid',
-          'U16',
-          '--',
-          'com.example.app',
-        ]);
-      },
-    );
-
-    test('rejects iOS < 15 and iOS 16 without legacyLauncher', () async {
+    test('rejects iOS < 15 but launches iOS 16 detached', () async {
       const ios14 = Device(
         name: 'Old',
         udid: 'U14',
@@ -387,9 +349,9 @@ void main() {
         operation.launchInstalled(device: ios14, bundleId: 'com.example.app'),
         throwsA(isA<XcrossError>()),
       );
-      await expectLater(
-        operation.launchInstalled(device: ios16, bundleId: 'com.example.app'),
-        throwsA(isA<XcrossError>()),
+      await operation.launchInstalled(
+        device: ios16,
+        bundleId: 'com.example.app',
       );
     });
   });

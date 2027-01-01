@@ -399,10 +399,10 @@ final class DoctorEnvironmentChecks<T extends PlatformHostInterface> {
         '$label: could not read the iOS version.',
       );
     }
-    if (osMajor < 17) {
+    if (osMajor < 15) {
       return DoctorCheck.failure(
         'Device',
-        '$label runs iOS $osMajor; iOS 17 or later is required.',
+        '$label runs iOS $osMajor; iOS 15 or later is required.',
       );
     }
     return DoctorCheck.success('Device', '$label runs iOS $osMajor.');

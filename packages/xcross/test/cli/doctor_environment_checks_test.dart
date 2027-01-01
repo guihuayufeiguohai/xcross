@@ -521,7 +521,7 @@ void main() {
       ),
     );
     addTearDown(fixture.dispose);
-    fixture.devices.versions.addAll({'unknown': null, 'old': 16, 'new': 17});
+    fixture.devices.versions.addAll({'unknown': null, 'old': 14, 'new': 17});
     final checks = await fixture.checks.devices(const [
       Device(name: 'Unknown', udid: 'unknown', type: ConnectionType.usb),
       Device(name: 'Old', udid: 'old', type: ConnectionType.usb),
@@ -534,7 +534,7 @@ void main() {
     ]);
     expect(checks.map((check) => check.message), [
       'Unknown (unknown): could not read the iOS version.',
-      'Old (old) runs iOS 16; iOS 17 or later is required.',
+      'Old (old) runs iOS 14; iOS 15 or later is required.',
       'New (new) runs iOS 17.',
     ]);
     expect(fixture.devices.calls, [

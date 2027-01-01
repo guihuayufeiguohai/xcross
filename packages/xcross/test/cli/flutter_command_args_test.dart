@@ -144,13 +144,15 @@ void main() {
   });
 
   group('FlutterRunCommand.shouldUseCoreDevice', () {
-    test('uses CoreDevice for confirmed iOS 17+ and unknown devices', () {
+    test('uses CoreDevice for iOS 15+, iOS 17+ and unknown devices', () {
+      expect(FlutterRunCommand.shouldUseCoreDevice(15), isTrue);
+      expect(FlutterRunCommand.shouldUseCoreDevice(16), isTrue);
       expect(FlutterRunCommand.shouldUseCoreDevice(17), isTrue);
       expect(FlutterRunCommand.shouldUseCoreDevice(null), isTrue);
     });
 
-    test('rejects confirmed older devices', () {
-      expect(FlutterRunCommand.shouldUseCoreDevice(16), isFalse);
+    test('rejects confirmed iOS 14 and older devices', () {
+      expect(FlutterRunCommand.shouldUseCoreDevice(14), isFalse);
     });
   });
 

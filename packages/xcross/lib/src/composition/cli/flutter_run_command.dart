@@ -38,7 +38,7 @@ final class FlutterRunCommand<T extends PlatformHostInterface>
   }) : super.withSeams();
 
   static bool shouldUseCoreDevice(int? osMajor) =>
-      osMajor == null || osMajor >= 17;
+      osMajor == null || osMajor >= 15;
 
   @override
   String get description =>

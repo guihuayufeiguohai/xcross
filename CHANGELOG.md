@@ -1,5 +1,6 @@
 ## 2.4.4
 
+- `xcross flutter run` and `xcross swift run` now work on iOS 15/16 devices, including hot reload, over a lockdown/usbmux transport (`--udid`), not just iOS 17+. Pre-17 devices have no RSD, so the session uses `developer debugserver start-server --udid --local-port`, `developer dvt launch --udid` and `usbmux forward`, with the Developer Disk Image mounted through `mounter auto-mount --udid` before debugging. The iOS 17 minimum for device run and the doctor check is lowered to iOS 15.
 - `xcross auth` no longer fails with `Connection closed before full header was received` when the verification code is typed slowly. Omnisette `client_info` and `get_headers` requests now open a fresh connection instead of reusing an idle keep-alive one the server has already closed (5 seconds on the public server, 10 seconds on anisette-server-rs), matching how Apple's GrandSlam requests already behave.
 
 ## 2.4.3

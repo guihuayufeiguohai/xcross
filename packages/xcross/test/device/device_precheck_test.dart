@@ -20,13 +20,13 @@ void main() {
         DevicePrecheck(
           log: testLog(),
           resolveDevice: ({required mode, selector}) async => phone,
-          osMajor: (_) async => 16,
+          osMajor: (_) async => 14,
         ).run(mode: DeviceSearchMode.usb),
         throwsA(
           isA<XcrossError>().having(
             (error) => error.message,
             'message',
-            contains('[device.ios_unsupported] Phone runs iOS 16'),
+            contains('[device.ios_unsupported] Phone runs iOS 14'),
           ),
         ),
       );
