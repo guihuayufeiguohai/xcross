@@ -114,7 +114,7 @@ void main() {
         isA<XcrossError>().having(
           (e) => e.message,
           'message',
-          contains('[device.ios_unsupported]'),
+          contains('xcross requires iOS 15 or later'),
         ),
       ),
     );
@@ -295,8 +295,8 @@ void main() {
               required profile,
               onRestartRequested,
             }) async {},
-        launchDetached: ({required udid, required bundleId, osMajor}) async {
-          events.add('detached:$udid:$bundleId:$osMajor');
+        launchDetached: ({required udid, required bundleId}) async {
+          events.add('detached:$udid:$bundleId');
         },
       );
 
