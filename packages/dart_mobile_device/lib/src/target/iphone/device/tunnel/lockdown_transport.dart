@@ -38,7 +38,8 @@ class LockdownTransport extends UserspaceTunnelTransport {
   @override
   Future<DeviceEndpoint> debugproxyEndpoint() async {
     await _ensureDeveloperDiskImageMounted();
-    return super.debugproxyEndpoint();
+    final endpoint = await super.debugproxyEndpoint();
+    return endpoint;
   }
 
   /// debugproxy only exists once the Developer Disk Image is mounted. iOS

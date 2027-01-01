@@ -26,27 +26,18 @@ import 'package:xcross/src/target/iphone/device/legacy_device_launcher.dart';
 typedef DeviceOsVersion = Future<String?> Function(Device device);
 @internal
 typedef TerminateInstalledApp =
-    Future<void> Function({
-      required String udid,
-      required String bundleId,
-      int? osMajor,
-    });
+    Future<void> Function({required String udid, required String bundleId});
 @internal
 typedef LaunchInstalledApp =
     Future<void> Function({
       required String udid,
       required String bundleId,
       required CoreDeviceLaunchProfile profile,
-      int? osMajor,
       Future<bool> Function()? onRestartRequested,
     });
 @internal
 typedef LaunchDetachedApp =
-    Future<void> Function({
-      required String udid,
-      required String bundleId,
-      int? osMajor,
-    });
+    Future<void> Function({required String udid, required String bundleId});
 
 @internal
 final class DeviceRunOperation {
@@ -202,16 +193,11 @@ final class DeviceRunOperation {
       bundleId: pack.bundleId,
       projectRoot: pack.projectRoot,
     );
-    await _terminate(
-      udid: device.udid,
-      bundleId: installedBundleId,
-      osMajor: major,
-    );
+    await _terminate(udid: device.udid, bundleId: installedBundleId);
     await _launch(
       udid: device.udid,
       bundleId: installedBundleId,
       profile: launchProfile,
-      osMajor: major,
       onRestartRequested: onRestartRequested,
     );
     return device;
