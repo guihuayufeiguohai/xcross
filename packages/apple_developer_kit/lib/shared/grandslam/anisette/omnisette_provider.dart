@@ -387,7 +387,8 @@ final class OmnisetteAnisetteProvider implements AnisetteProvider {
   /// `GrandSlamEndpoints.sendGrandSlamRequest` already does for Apple's GSA.
   Future<http.Response> _sendOmnisette(http.Request request) async {
     request.persistentConnection = false;
-    return http.Response.fromStream(await _http.send(request));
+    final response = await http.Response.fromStream(await _http.send(request));
+    return response;
   }
 
   Future<({String clientInfo, String userAgent})> _fetchClientInfo() async {
