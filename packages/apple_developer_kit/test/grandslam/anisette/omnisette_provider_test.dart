@@ -233,6 +233,47 @@ void main() {
     );
   });
 
+  test('Omnisette requests never reuse a pooled connection', () async {
+    await provisionedState();
+    final persistentConnections = <String, bool>{};
+    final client = MockClient((request) async {
+      final url = request.url.toString();
+      if (url.startsWith(_baseUrl)) {
+        persistentConnections[url] = request.persistentConnection;
+      }
+      switch (url) {
+        case _lookupUrl:
+          return http.Response(_lookupResponsePlist(), 200);
+        case '$_baseUrl/v3/client_info':
+          return http.Response(_clientInfoJson, 200);
+        case '$_baseUrl/v3/get_headers':
+          return http.Response(
+            jsonEncode({
+              'X-Apple-I-MD-M': _b64('machine-id'),
+              'X-Apple-I-MD': _b64('otp'),
+              'X-Apple-I-MD-RINFO': '1717976940',
+            }),
+            200,
+          );
+        default:
+          return http.Response('unexpected: $url', 500);
+      }
+    });
+
+    final p = provider(client);
+    await p.resolveGrandSlamEndpoints();
+    await p.fetchAnisetteHeaders();
+
+    // The server closes idle keep-alive connections (10 s in
+    // anisette-server-rs, 5 s on the public Node.js server), and xcross
+    // blocks its event loop while waiting for the two-factor code, so a
+    // pooled connection can already be dead.
+    expect(persistentConnections, {
+      '$_baseUrl/v3/client_info': false,
+      '$_baseUrl/v3/get_headers': false,
+    });
+  });
+
   test('full provisioning handshake drives the socket dialog', () async {
     await stateStore().save(
       const AnisetteState(

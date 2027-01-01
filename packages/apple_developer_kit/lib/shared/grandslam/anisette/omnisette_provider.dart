@@ -331,13 +331,13 @@ final class OmnisetteAnisetteProvider implements AnisetteProvider {
   }
 
   Future<OmnisetteOtp> _requestOtp(AnisetteState state) async {
-    final response = await _http.post(
-      Uri.parse('$_baseUrl/v3/get_headers'),
-      headers: {'Content-Type': 'application/json'},
-      body: jsonEncode({
-        'identifier': base64Encode(_identifierBytes(state.localUserUid)),
-        'adi_pb': state.adiPb,
-      }),
+    final response = await _sendOmnisette(
+      http.Request('POST', Uri.parse('$_baseUrl/v3/get_headers'))
+        ..headers['Content-Type'] = 'application/json'
+        ..body = jsonEncode({
+          'identifier': base64Encode(_identifierBytes(state.localUserUid)),
+          'adi_pb': state.adiPb,
+        }),
     );
     if (response.statusCode < 200 || response.statusCode >= 300) {
       throw _httpFailure('get_headers', response.statusCode);
@@ -374,10 +374,28 @@ final class OmnisetteAnisetteProvider implements AnisetteProvider {
         : AppleError(message);
   }
 
+  /// Sends one Omnisette request on a fresh connection, never a pooled one.
+  ///
+  /// Omnisette servers close idle keep-alive connections (anisette-server-rs
+  /// sets hyper's `header_read_timeout` to 10 seconds, the public server's
+  /// Node.js default is 5), while `xcross auth` blocks the event loop on
+  /// synchronous stdin reads while the user types a two-factor code. The HTTP
+  /// client cannot retire the connection the server closed in the meantime, so
+  /// the next `get_headers` reuses it and dies with "Connection closed before
+  /// full header was received". Omnisette calls are infrequent and stateless,
+  /// so each one opens its own connection - the same thing
+  /// `GrandSlamEndpoints.sendGrandSlamRequest` already does for Apple's GSA.
+  Future<http.Response> _sendOmnisette(http.Request request) async {
+    request.persistentConnection = false;
+    return http.Response.fromStream(await _http.send(request));
+  }
+
   Future<({String clientInfo, String userAgent})> _fetchClientInfo() async {
     final cached = _clientInfo;
     if (cached != null) return cached;
-    final response = await _http.get(Uri.parse('$_baseUrl/v3/client_info'));
+    final response = await _sendOmnisette(
+      http.Request('GET', Uri.parse('$_baseUrl/v3/client_info')),
+    );
     if (response.statusCode < 200 || response.statusCode >= 300) {
       throw _httpFailure('client_info', response.statusCode);
     }
