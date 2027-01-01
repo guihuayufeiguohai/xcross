@@ -314,7 +314,7 @@ void main() {
       );
 
       expect(commands, isEmpty);
-      expect(events, ['detached:U16:com.example.app:16']);
+      expect(events, ['detached:U16:com.example.app']);
     });
 
     test('rejects iOS < 15 but launches iOS 16 detached', () async {
