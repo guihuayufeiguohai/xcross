@@ -1,3 +1,7 @@
+## 2.4.5 - Windows Release stripping of read-only frameworks
+
+- Windows Release builds no longer fail with `llvm-strip: permission denied` when the app embeds a framework whose binary is read-only, such as media_kit's `Freetype`, `Mpv` and FFmpeg xcframeworks. Copying a file into the build directory now clears the read-only attribute on Windows, matching Xcode's copy, so later in-place steps (`llvm-strip`, ad-hoc signing) can modify the product.
+
 ## 2.4.4
 
 - `xcross flutter run` and `xcross swift run` now work on iOS 15/16 devices, including hot reload, over a lockdown/usbmux transport (`--udid`), not just iOS 17+. Pre-17 devices have no RSD, so the session uses `developer debugserver start-server --udid --local-port`, `developer dvt launch --udid` and `usbmux forward`, with the Developer Disk Image mounted through `mounter auto-mount --udid` before debugging. The iOS 17 minimum for device run and the doctor check is lowered to iOS 15.
