@@ -2,9 +2,11 @@
 // xcross: https://github.com/arxdeus/xcross
 // SPDX-License-Identifier: AGPL-3.0-only
 
+import 'dart:ffi';
 import 'dart:io';
 
 import 'package:cli_kit/shared/platform/platform_host.dart';
+import 'package:ffi/ffi.dart';
 import 'package:meta/meta.dart';
 import 'package:path/path.dart' as p;
 
@@ -64,7 +66,9 @@ final class RecursiveDirectoryCopier {
         );
       } else if (entity is File) {
         _requireRegularDestination(destPath);
-        await fileSystem.file(entity.path).copy(fileSystem.file(destPath).path);
+        final destinationPath = fileSystem.file(destPath).path;
+        await fileSystem.file(entity.path).copy(destinationPath);
+        _clearReadOnlyAttributeOnWindows(destinationPath);
       } else if (entity is Link) {
         pendingLinks.add((
           destPath,
@@ -116,4 +120,43 @@ final class RecursiveDirectoryCopier {
     }
     await link.create(target);
   }
+
+  // Windows' `CopyFileW`, which backs `File.copy`, carries the source file's
+  // read-only attribute onto the copy. Build outputs must stay writable:
+  // xcross post-processes them in place (llvm-strip on Release frameworks,
+  // ad-hoc signature refreshes), and vendored binaries unpacked from archives
+  // that keep their executable mode (0555) land read-only. Xcode's copy leaves
+  // such products writable, so mirror that on Windows.
+  void _clearReadOnlyAttributeOnWindows(String path) {
+    if (paths.style != p.Style.windows) return;
+    final nativePath = p.windows.normalize(path).toNativeUtf16();
+    try {
+      final attributes = _getFileAttributes(nativePath);
+      if (attributes == _invalidFileAttributes ||
+          attributes & _fileAttributeReadOnly == 0) {
+        return;
+      }
+      if (_setFileAttributes(nativePath, attributes & ~_fileAttributeReadOnly) ==
+          0) {
+        throw FileSystemException('Could not clear read-only attribute', path);
+      }
+    } finally {
+      malloc.free(nativePath);
+    }
+  }
 }
+
+const int _invalidFileAttributes = 0xffffffff;
+const int _fileAttributeReadOnly = 0x1;
+
+final int Function(Pointer<Utf16>) _getFileAttributes = DynamicLibrary.open(
+  'kernel32.dll',
+).lookupFunction<Uint32 Function(Pointer<Utf16>), int Function(Pointer<Utf16>)>(
+  'GetFileAttributesW',
+);
+final int Function(Pointer<Utf16>, int) _setFileAttributes = DynamicLibrary.open(
+  'kernel32.dll',
+).lookupFunction<
+  Int32 Function(Pointer<Utf16>, Uint32),
+  int Function(Pointer<Utf16>, int)
+>('SetFileAttributesW');
